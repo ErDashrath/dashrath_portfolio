@@ -127,9 +127,17 @@ export default function NeuralCanvas() {
     };
     animate();
 
+    /* Pause while the tab is hidden */
+    const onVisibility = () => {
+      cancelAnimationFrame(animationRef.current);
+      if (!document.hidden) animationRef.current = requestAnimationFrame(animate);
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
     return () => {
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMouse);
+      document.removeEventListener('visibilitychange', onVisibility);
       cancelAnimationFrame(animationRef.current);
     };
   }, [initParticles]);

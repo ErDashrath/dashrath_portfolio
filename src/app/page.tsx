@@ -1,6 +1,7 @@
 import NeuralCanvas from '@/components/NeuralCanvas';
 import CursorGlow from '@/components/CursorGlow';
 import Sidebar from '@/components/Sidebar';
+import MobileNav from '@/components/MobileNav';
 import About from '@/components/sections/About';
 import Experience from '@/components/sections/Experience';
 import Skills from '@/components/sections/Skills';
@@ -26,8 +27,10 @@ export default function Home() {
         Skip to content
       </a>
 
+      <MobileNav />
+
       {/* ── Main layout ── */}
-      <div className="relative z-10 mx-auto min-h-screen max-w-screen-xl px-6 py-12 md:px-12 md:py-20 lg:px-24 lg:py-0">
+      <div className="relative z-10 mx-auto min-h-screen max-w-screen-xl px-6 pb-12 pt-24 md:px-12 md:pb-20 md:pt-28 lg:px-24 lg:py-0">
         <div className="lg:flex lg:justify-between lg:gap-4">
           <Sidebar />
           <main id="content" className="pt-24 lg:w-1/2 lg:py-24">

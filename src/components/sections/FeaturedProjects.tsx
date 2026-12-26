@@ -1,17 +1,56 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import Section, { SectionHeading } from '@/components/Section';
 
+// Every number here has a source in ~/Magna/portfolio-research/ACHIEVEMENTS.md.
 const featured = [
   {
-    title: 'EchoLearn — Privacy-First Mental Health AI',
+    title: 'Magna Harness — AI Coding Agent',
     description:
-      '27-feature mental health platform running 100% in-browser — zero server calls. WebGPU-powered local AI inference, LangGraph stateful therapeutic conversations, AES-GCM encrypted storage, DASS-21 clinical assessment, and voice therapy with 5 ASMR voices.',
-    tech: ['React 18', 'TypeScript', 'WebLLM', 'WebGPU', 'LangGraph', 'Transformers.js', 'Piper WASM'],
+      'Magna Data’s AI coding agent, in the same category as Claude Code or Cursor. In our own run of Terminal-Bench 2.1 (same AI model and 87 tasks as Hugging Face’s Harness Leaderboard; not an official entry) it solved 75.9% of tasks: #15 of 41 setups, 2.6 points from first place, at the 2nd-lowest cost (about 2 cents a task). Runs commands in a locked-down sandbox; API keys never enter it.',
+    tech: ['Python 3.12', 'MCP', 'bubblewrap', 'prompt caching', 'Svelte 5'],
+    live: null,
+    github: null,
+    badge: 'Magna Data · Designer & main developer',
+    metrics: [{ value: '75.9%', label: 'tasks solved (own run, #15 of 41)' }, { value: '2nd', label: 'lowest cost of 41 setups' }],
+  },
+  {
+    title: 'Private Data Assistant — Financial-Services Client',
+    description:
+      'I met the client’s data team, listed the requests they handle every day, and built a pilot assistant that turns plain-English questions into read-only SQL. It runs on a replica of their database with synthetic data, which can run 21 of their 23 real requests. Answer accuracy is still being improved. Local model, 24 MCP tools, role-based access and an audit log.',
+    tech: ['Gemma 4 E4B', 'MCP', 'FastAPI', 'PostgreSQL', 'llama.cpp', 'Svelte'],
+    live: null,
+    github: null,
+    badge: 'Client pilot · Built solo',
+    metrics: [{ value: '21 / 23', label: 'real requests the replica can run' }, { value: '24', label: 'MCP tools, role-checked' }],
+  },
+  {
+    title: 'ERP Voice Assistant — Ask Your ERP Out Loud',
+    description:
+      'A voice-to-voice agent inside ERPNext (team project). Ask a question out loud: the agent searches the ERP records, speaks the answer sentence by sentence and shows the matching data in tables on screen. You can interrupt it mid-reply. I built the voice pipeline and most of the assistant’s interface; teammates built most of the ERP search tools.',
+    tech: ['FastAPI', 'WebSockets', 'React', 'Web Speech API', 'LangChain', 'ERPNext'],
+    live: null,
+    github: null,
+    badge: 'Magna Data · Team Project',
+  },
+  {
+    title: 'MindScribe — Private AI Journaling Companion',
+    description:
+      'A mental-health journaling companion that remembers past conversations without sending anything to a server. Hybrid search on the device (keywords + meaning, rank fusion, reranking), and automatic search-quality tests (Recall@k, MRR, nDCG) in CI that block a release if quality drops. Formerly EchoLearn.',
+    tech: ['React', 'TypeScript', 'Tauri 2 / Rust', 'WebLLM', 'llama.cpp', 'Transformers.js', 'Whisper'],
     live: 'https://echo-learn-one.vercel.app/',
-    github: 'https://github.com/ErDashrath/EchoLearn',
-    badge: 'Zero-Server · In-Browser AI',
+    github: 'https://github.com/ErDashrath/MindScribe',
+    badge: 'Major Project · Open Source',
+  },
+  {
+    title: 'Fast AI on a 4 GB Laptop GPU',
+    description:
+      'Tuned speed-ups already built into llama.cpp (multi-token-prediction speculative decoding and KV-cache quantisation) for Google’s Gemma 4: answers 1.91× faster (30.2 → 57.7 tokens/s, 12 runs per setting) and 5× more text at once (8K → 40K tokens) on a Quadro T2000. Written up as a technical report.',
+    tech: ['llama.cpp', 'GGUF', 'Gemma 4 E4B', 'Python'],
+    live: null,
+    github: null,
+    badge: 'Magna Data · Research & Build',
+    metrics: [{ value: '1.91×', label: 'faster answers' }, { value: '5×', label: 'more text at once' }],
   },
   {
     title: 'SatyaSwara — AI Voice Scam Detection',
@@ -21,33 +60,7 @@ const featured = [
     live: null,
     github: 'https://github.com/ErDashrath/SatyaSwara',
     badge: '🏆 Top 2% — India AI Buildathon (10,000+ teams)',
-  },
-  {
-    title: 'PragatiPath — Adaptive Learning Platform',
-    description:
-      'Full Bayesian Knowledge Tracing implementation with LangGraph multi-agent orchestration for personalized exam prep (JEE, NEET, CAT, GATE). 179+ questions, adaptive difficulty engine, optional Deep Knowledge Tracing neural service.',
-    tech: ['Django 5', 'React 18', 'LangGraph', 'Gemini API', 'PostgreSQL', 'NumPy'],
-    live: null,
-    github: 'https://github.com/ErDashrath/PragatiPath',
-    badge: 'Multi-Agent AI · Bayesian KT',
-  },
-  {
-    title: 'VitalCircle — Predictive Chronic Care',
-    description:
-      'AI Stability Score engine with WebLLM running BioMedLM (2.7B) directly in-browser for privacy-preserving health suggestions. Hybrid architecture escalates complex cases from local AI to peer/doctor networks.',
-    tech: ['Django', 'WebLLM', 'BioMedLM', 'Supabase', 'Docker', 'React'],
-    live: null,
-    github: 'https://github.com/ErDashrath/Enigma_MAYA_NET',
-    badge: '🏆 Top 7 — Enigma Hackathon (200+ teams)',
-  },
-  {
-    title: 'AI-HFP — Healthcare AI Chat Interface',
-    description:
-      'Secure AI chat with server-side API proxy pattern — credentials never reach client. Streaming SSE responses, clinical glassmorphism UI with dark/light themes, and Zustand state management.',
-    tech: ['Next.js 16', 'React 19', 'TypeScript', 'Shadcn/ui', 'Zustand'],
-    live: 'https://frontend-hfp.vercel.app/',
-    github: 'https://github.com/ErDashrath/AI-HFP',
-    badge: 'Production Healthcare AI',
+    metrics: [{ value: '<200 ms', label: 'response time' }],
   },
 ];
 
@@ -57,12 +70,8 @@ export default function FeaturedProjects() {
       <SectionHeading>Featured Projects</SectionHeading>
       <div className="space-y-5">
         {featured.map((p, i) => (
-          <motion.div
+          <div
             key={p.title}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.07, duration: 0.4 }}
             className="group relative rounded-xl border border-zinc-800/50 bg-zinc-900/40 p-5 transition-all duration-300 hover:border-accent/30 hover:bg-zinc-900/70 hover:shadow-[0_0_40px_-12px_rgba(16,185,129,0.15)]"
           >
             {/* Badge */}
@@ -79,6 +88,18 @@ export default function FeaturedProjects() {
             <p className="mt-2 text-sm leading-relaxed text-zinc-400">
               {p.description}
             </p>
+
+            {/* Key numbers */}
+            {p.metrics && (
+              <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-3 border-t border-zinc-800/60 pt-4">
+                {p.metrics.map((m) => (
+                  <div key={m.label} className="flex flex-col-reverse">
+                    <dt className="text-xs text-zinc-500">{m.label}</dt>
+                    <dd className="font-mono text-lg font-semibold tabular-nums text-accent-light">{m.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
 
             {/* Links */}
             <div className="mt-3 flex items-center gap-4">
@@ -122,7 +143,7 @@ export default function FeaturedProjects() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
         ))}
       </div>
     </Section>

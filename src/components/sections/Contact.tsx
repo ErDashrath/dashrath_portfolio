@@ -62,7 +62,7 @@ export default function Contact() {
       <p className="mb-6 max-w-md text-sm leading-relaxed text-zinc-400">
         I&rsquo;m currently open to{' '}
         <span className="text-zinc-200 font-medium">AI Engineer roles</span>{' '}
-        focused on agentic systems, LLMOps, and RAG pipelines. If you&rsquo;re
+        &mdash; agentic AI, forward-deployed and inference &mdash; focused on agents, RAG and evals, and client delivery. If you&rsquo;re
         building something interesting, I&rsquo;d love to chat.
       </p>
 

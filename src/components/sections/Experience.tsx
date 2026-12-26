@@ -4,25 +4,40 @@ import Section, { SectionHeading } from '@/components/Section';
 
 const jobs = [
   {
-    period: 'Jul 2025 — Present',
+    period: 'Aug 2026 — Present',
+    title: 'Junior AI Developer',
+    company: 'Magna Data',
+    url: null,
+    bullets: [
+      'Designed and built most of Magna Harness, our AI coding agent (2-person team). In our own run of a public coding-agent benchmark (Terminal-Bench 2.1) it solved 75.9% of tasks: #15 of 41 setups, 2.6 points from first place, at the 2nd-lowest cost',
+      'Gathered requirements directly with a financial-services client, then built a pilot of their private AI data assistant alone, on a database replica that can run 21 of their 23 real requests',
+      'Made AI answers 1.91× faster and fit 5× more text on a 4 GB laptop GPU by tuning speed-ups built into llama.cpp for Google’s Gemma 4; wrote it up as a technical report',
+      'Built the voice pipeline and most of the interface of a voice-to-voice ERP assistant (team project): ask out loud, it searches the ERP, speaks the answer and shows the data in tables',
+    ],
+    tech: ['Python', 'MCP', 'llama.cpp', 'Gemma 4', 'FastAPI', 'PostgreSQL', 'bubblewrap', 'Svelte'],
+  },
+  {
+    period: 'Ongoing',
+    title: 'Freelance AI Engineer',
+    company: 'Independent',
+    url: null,
+    bullets: [
+      'I work directly with my own clients: scope what they need, build it and hand it over. Clients are not named here',
+    ],
+    tech: ['Python', 'FastAPI', 'Next.js'],
+  },
+  {
+    period: 'Jul 2025 — Jul 2026',
     title: 'AI Engineer Intern',
     company: 'HealthFirst Priority',
     url: 'https://frontend-hfp.vercel.app/',
     bullets: [
-      'Fine-tuned 7B+ parameter models using QLoRA — 40% inference latency reduction for edge deployment',
-      'Engineered RAG pipelines (LangChain + Haystack) — 95% context accuracy on unstructured medical data',
-      'Architected distributed inference with llama.cpp + Headscale across low-resource nodes',
-      'Implemented federated learning protocols for privacy-preserving model training',
+      'Built a real-time AI phone agent that listens, answers and can be interrupted (FastAPI, WebSockets, Twilio/Telnyx, Whisper)',
+      'Fine-tuned small open models (3B+ and smaller) with LoRA/QLoRA for SQL, finance and other tasks',
+      'Built question-answering over company documents (LangChain RAG) and researched federated learning',
+      'Deployed GPU-backed services on AWS and DigitalOcean with PostgreSQL',
     ],
-    tech: [
-      'QLoRA',
-      'llama.cpp',
-      'LangChain',
-      'Haystack',
-      'FastAPI',
-      'ChromaDB',
-      'Headscale',
-    ],
+    tech: ['QLoRA', 'LangChain', 'FastAPI', 'WebSockets', 'Whisper', 'Twilio', 'AWS'],
   },
   {
     period: '2024',
@@ -50,15 +65,27 @@ export default function Experience() {
   return (
     <Section id="experience" label="Work experience">
       <SectionHeading>Experience</SectionHeading>
-      <div className="space-y-8">
-        {jobs.map((job, i) => (
-          <div
-            key={i}
-            className="group relative grid pb-1 sm:grid-cols-8 sm:gap-8 md:gap-4 transition-all rounded-lg p-4 -mx-4 hover:bg-white/[0.03]"
-          >
+      <ol className="relative space-y-4 before:absolute before:bottom-6 before:left-[5px] before:top-6 before:w-px before:bg-zinc-800">
+        {jobs.map((job, i) => {
+          const current = /present|ongoing/i.test(job.period);
+          return (
+          <li key={i} className="relative pl-6">
+            {/* Timeline dot */}
+            <span
+              aria-hidden="true"
+              className={`absolute left-0 top-[1.4rem] size-[11px] rounded-full border-2 ${
+                current ? 'border-accent bg-accent/40 shadow-[0_0_10px_rgba(16,185,129,0.55)]' : 'border-zinc-700 bg-[#0a0a0a]'
+              }`}
+            />
+          <div className="group relative grid pb-1 sm:grid-cols-8 sm:gap-8 md:gap-4 transition-all rounded-lg p-4 hover:bg-white/[0.03]">
             {/* Date */}
             <div className="sm:col-span-2 mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-zinc-500 sm:mb-0">
               {job.period}
+              {current && (
+                <span className="mt-1.5 block w-fit rounded-full bg-accent/10 px-2 py-0.5 text-[10px] tracking-wider text-accent-light">
+                  Current
+                </span>
+              )}
             </div>
 
             {/* Content */}
@@ -113,8 +140,10 @@ export default function Experience() {
               </ul>
             </div>
           </div>
-        ))}
-      </div>
+          </li>
+          );
+        })}
+      </ol>
     </Section>
   );
 }

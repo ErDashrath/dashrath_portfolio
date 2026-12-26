@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import Section, { SectionHeading } from '@/components/Section';
 
 const certs = [
@@ -17,12 +16,8 @@ export default function Certifications() {
       <SectionHeading>Certifications</SectionHeading>
       <div className="grid gap-3">
         {certs.map((c, i) => (
-          <motion.div
+          <div
             key={c.name}
-            initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.04, duration: 0.3 }}
             className="flex items-center gap-3 rounded-lg border border-zinc-800/50 bg-zinc-900/30 p-3 hover:border-accent/20 transition-colors"
           >
             <div
@@ -47,7 +42,7 @@ export default function Certifications() {
               <h3 className="text-sm font-medium text-zinc-200">{c.name}</h3>
               <p className="text-xs text-zinc-500">{c.org}</p>
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
 
@@ -62,10 +57,10 @@ export default function Certifications() {
               B.E. Computer Engineering
             </h4>
             <p className="text-xs text-zinc-400">
-              Terna Engineering College, Navi Mumbai &middot; Expected 2026
+              Terna Engineering College, Navi Mumbai &middot; 2026
             </p>
             <p className="mt-1 text-xs text-accent-light font-medium tabular-nums">
-              CGPA: 8.13 / 10
+              CGPA: 8.26 / 10
             </p>
           </div>
           <div className="flex gap-3">

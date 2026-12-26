@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import Section, { SectionHeading } from '@/components/Section';
 
 const hackathons = [
@@ -71,12 +70,8 @@ export default function Hackathons() {
       <SectionHeading>Hackathons</SectionHeading>
       <div className="space-y-3">
         {hackathons.map((h, i) => (
-          <motion.div
+          <div
             key={h.event}
-            initial={{ opacity: 0, x: -10 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.05, duration: 0.3 }}
             className={`rounded-lg border p-4 transition-colors hover:border-accent/20 ${tierStyle[h.tier]}`}
           >
             <div className="flex items-start gap-3">
@@ -108,7 +103,7 @@ export default function Hackathons() {
                 )}
               </div>
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
     </Section>

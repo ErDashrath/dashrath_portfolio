@@ -56,7 +56,7 @@ const categories: { name: string; icon: LucideIcon; skills: string[]; familiar?:
   {
     name: 'DevOps & Infra',
     icon: Cloud,
-    skills: ['Docker', 'Kubernetes', 'CI/CD', 'GitHub Actions', 'Vercel', 'Nginx', 'AWS', 'GCP'],
+    skills: ['Docker', 'CI/CD', 'GitHub Actions', 'Vercel', 'Nginx', 'AWS', 'GCP'],
   },
 ];
 

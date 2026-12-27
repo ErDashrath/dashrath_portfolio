@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Download, FileText, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
+import ResumeMenu from './ResumeMenu';
 import TypeWriter from './TypeWriter';
 
 export const navItems = [
@@ -34,11 +35,11 @@ export default function Sidebar() {
   }, []);
 
   return (
-    <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:py-20">
+    <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:py-20 short:py-6 shorter:static">
       {/* ── Top ── */}
       <div>
         {/* Photo */}
-        <div className="relative mb-5 h-28 w-28 lg:h-32 lg:w-32">
+        <div className="relative mb-5 h-28 w-28 lg:h-32 lg:w-32 short:mb-3 short:h-20 short:w-20">
           <div className="absolute inset-0 rounded-full bg-gradient-to-br from-accent to-accent-dark animate-pulse-glow opacity-40 blur-lg" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -84,8 +85,8 @@ export default function Sidebar() {
         </p>
 
         {/* Nav */}
-        <nav className="mt-10 hidden lg:block" aria-label="In-page jump links">
-          <ul className="space-y-3">
+        <nav className="mt-10 hidden lg:block short:mt-5" aria-label="In-page jump links">
+          <ul className="space-y-3 short:space-y-1.5">
             {navItems.map((n) => (
               <li key={n.href}>
                 <a
@@ -112,33 +113,16 @@ export default function Sidebar() {
       </div>
 
       {/* ── Bottom ── */}
-      <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-3">
+      <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-3 short:mt-5">
         {/* Primary actions */}
         <div className="flex flex-wrap items-center gap-2.5">
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-black transition-colors hover:bg-accent-light"
-          >
-            <FileText className="size-4" aria-hidden="true" />
-            View résumé
-          </a>
+          <ResumeMenu />
           <a
             href="mailto:er.dashrath.dev@gmail.com"
             className="inline-flex h-10 items-center gap-2 rounded-lg border border-zinc-700 px-4 text-sm font-medium text-zinc-200 transition-colors hover:border-accent/50 hover:text-accent-light"
           >
             <Mail className="size-4" aria-hidden="true" />
             Email me
-          </a>
-          <a
-            href="/resume.pdf"
-            download="Dashrath_Parekar_Resume.pdf"
-            className="grid size-10 place-items-center rounded-lg border border-zinc-800 text-zinc-400 transition-colors hover:border-accent/40 hover:text-accent"
-            aria-label="Download résumé PDF"
-            title="Download résumé PDF"
-          >
-            <Download className="size-4" aria-hidden="true" />
           </a>
         </div>
 

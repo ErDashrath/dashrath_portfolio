@@ -53,7 +53,8 @@ This site showcases my work experience, projects, hackathon achievements, certif
 portfolio/
 ├── public/
 │   ├── photo.jpeg          # Profile photo
-│   └── resume.pdf          # Downloadable résumé (DashrathParekarMain)
+│   ├── resume.pdf          # Main résumé (AI Engineer)
+│   └── resumes/            # Résumés by role, shown in the sidebar dropdown
 ├── src/
 │   ├── app/
 │   │   ├── globals.css     # Global styles & Tailwind directives
@@ -130,7 +131,7 @@ npm start
 
 ## 📄 Résumé
 
-The latest résumé is available at [`public/resume.pdf`](public/resume.pdf) and can be downloaded directly from the website via the **"Download Résumé"** button in the sidebar.
+The main résumé is [`public/resume.pdf`](public/resume.pdf). Versions for other roles are in [`public/resumes/`](public/resumes). On the website, all of them open and download from the arrow next to **"View résumé"** in the sidebar.
 
 ---
 

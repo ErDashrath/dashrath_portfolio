@@ -6,6 +6,11 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // Laptop screens where the sticky sidebar would not fit in full.
+      screens: {
+        short: { raw: '(min-width: 1024px) and (max-height: 860px)' },
+        shorter: { raw: '(min-width: 1024px) and (max-height: 639px)' },
+      },
       colors: {
         accent: {
           DEFAULT: '#10b981',

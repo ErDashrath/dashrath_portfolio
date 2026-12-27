@@ -1,9 +1,17 @@
 \documentclass[10pt,a4paper]{article}
 
 % ---------- PACKAGES ----------
-\usepackage[left=0.4in,top=0.4in,right=0.4in,bottom=0.4in]{geometry} % Narrow margins for 1-page fit
-\usepackage{mathptmx} % Professional Times New Roman equivalent
-\usepackage[T1]{fontenc}
+\usepackage[left=0.4in,top=0.4in,right=0.4in,bottom=0.4in]{geometry}
+\usepackage{iftex}
+\ifXeTeX
+  % Tectonic/XeTeX build: Times clone without ligatures, so ATS parsers read "fi"/"fl" as plain text.
+  \usepackage[no-math]{fontspec}
+  \setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf,Ligatures={NoCommon}]
+\else
+  \usepackage{mathptmx}
+  \usepackage[T1]{fontenc}
+  \input{glyphtounicode}\pdfgentounicode=1
+\fi
 \usepackage{hyperref}
 \usepackage{enumitem}
 \usepackage{titlesec}
@@ -11,18 +19,18 @@
 \usepackage{tabularx}
 
 % ---------- SETTINGS ----------
-\pagestyle{empty} % No page numbers
+\pagestyle{empty}
 \setlength{\parindent}{0pt}
-\definecolor{linkblue}{RGB}{0, 51, 153} % Darker blue for ATS readability
+\hyphenpenalty=10000 \exhyphenpenalty=10000 % no word splits, so ATS keyword matching sees whole words
+\definecolor{linkblue}{RGB}{0, 51, 153}
 
 \hypersetup{
     colorlinks=true,
     linkcolor=linkblue,
     urlcolor=linkblue,
-    pdftitle={Dashrath Parekar Resume},
+    pdftitle={Dashrath Parekar - AI Engineer},pdfauthor={Dashrath Parekar},
 }
 
-% Compact Section Formatting
 \titleformat{\section}{
   \vspace{-5pt}\scshape\raggedright\large\bfseries
 }{}{0em}{}[\color{black}\titlerule \vspace{-4pt}]
@@ -39,10 +47,10 @@
 \begin{center}
     {\Huge \textbf{DASHRATH PAREKAR}} \\ \vspace{2pt}
     \small
-    \href{mailto:er.dashrath.dev@gmail.com}{er.dashrath.dev@gmail.com} \ | \ 
-    \href{tel:+917058782520}{+91 7058782520} \ | \ 
-    \href{https://dashrath-portfolio.vercel.app/}{Portfolio} \ | \ 
-    \href{https://www.linkedin.com/in/dashrath-parekar-7863a1266/}{LinkedIn} \ | \ 
+    \href{mailto:er.dashrath.dev@gmail.com}{er.dashrath.dev@gmail.com} \ | \
+    \href{tel:+917058782520}{+91 7058782520} \ | \
+    \href{https://dashrath-portfolio.vercel.app/}{Portfolio} \ | \
+    \href{https://www.linkedin.com/in/dashrath-parekar-7863a1266/}{LinkedIn} \ | \
     \href{https://github.com/ErDashrath}{GitHub}
 \end{center}
 
@@ -50,80 +58,79 @@
 
 % ---------- SUMMARY ----------
 \section{Summary}
-Entry-level \textbf{Data Analyst} (B.E. Computer Engineering, 2026) with hands-on experience building data-driven systems and evaluation pipelines; interested in \textbf{FinTech}, \textbf{fraud/scam analytics}, and \textbf{customer personalization} using \textbf{Python} and \textbf{SQL}.
+AI Engineer with 1.5 years in AI roles, building \textbf{LLM applications}, \textbf{RAG} systems and \textbf{AI agents} in Python \textbf{end to end}, from system design to production deployment. Strong in \textbf{evaluation}, guardrails, reliability, and keeping latency and cost low.
 
 % ---------- EDUCATION ----------
 \section{Education}
-\textbf{B.E. in Computer Engineering} \hfill \textbf{Expected 2026}\\
-Terna Engineering College, Navi Mumbai \hfill CGPA: 8.13/10
+\textbf{B.E. in Computer Engineering} \hfill \textbf{2026}\\
+Terna Engineering College, Navi Mumbai \hfill CGPA: 8.26/10
 
-	extbf{Higher Secondary Certificate (HSC)} \hfill \textbf{2021}\\
+\textbf{Higher Secondary Certificate (HSC)} \hfill \textbf{2021}\\
 Rajashri Shahu College, Latur \hfill 91.5\%
 
-% ---------- TECHNICAL SKILLS (JD KEYWORD OPTIMIZED) ----------
+% ---------- TECHNICAL SKILLS ----------
 \section{Technical Skills}
 {\small
-\begin{tabular}{ @{} l @{\hspace{2ex}} l }
-	extbf{Analytics:} & \textbf{Python}, \textbf{SQL}, \textbf{PostgreSQL}, NumPy, EDA, Metrics \& Dashboards \\
-	extbf{Statistics/ML (Basics):} & Descriptive stats, hypothesis testing, classification/regression fundamentals \\
-	extbf{Tools:} & \textbf{Excel}, Git/GitHub, Linux, Jupyter, REST APIs \\
-	extbf{Development:} & React, Next.js, FastAPI, Django, Docker \\
-	extbf{Visualization:} & Recharts (React), reporting-ready charts \& tables
+\begin{tabular}{ @{} l @{\hspace{2ex}} l @{} }
+\textbf{GenAI \& Agentic AI:} & LLMs, Retrieval-Augmented Generation (RAG), AI Agents, Multi-Agent, MCP, Tool Calling, LangChain, LangGraph \\
+\textbf{ML \& Inference:} & PyTorch, Hugging Face, Fine-Tuning (LoRA/QLoRA, PEFT, TRL), Quantization, LLM Evaluation, llama.cpp, Ollama \\
+\textbf{Agentic Dev:} & Claude Code, Codex, Prompt Engineering, Context Engineering, Structured Outputs, OpenAI API, Claude API, Gemini \\
+\textbf{Programming:} & Python, TypeScript, JavaScript, C++, C, SQL, React, Next.js, Svelte, Tauri, Tailwind CSS \\
+\textbf{Backend \& Voice:} & FastAPI, Django, Node.js, Express.js, REST APIs, WebSockets, Whisper, TTS, Twilio/Telnyx \\
+\textbf{Data \& CS:} & Data Structures \& Algorithms, Machine Learning, OOPS, DBMS, OS, Distributed Systems, Data Pipelines \\
+\textbf{Cloud \& DevOps:} & AWS, GCP, Docker, CI/CD, GitHub Actions, Linux, Git, Monitoring, Automated Testing, Workflow Automation (n8n) \\
+\textbf{Databases:} & PostgreSQL, MySQL, MongoDB, Vector Databases (ChromaDB, pgvector), Embeddings, Semantic Search, Hybrid Search
 \end{tabular}
 }
 
 % ---------- EXPERIENCE ----------
 \section{Experience}
-\entry{AI Engineer Intern}{Jul 2025 -- Present}{HealthFirst Priority}{Remote}
+\entry{Junior AI Developer}{Aug 2026 -- Present}{Magna Data Private Limited}{Pune, IN}
 \begin{itemize}[leftmargin=*, nosep]
-    \item \textbf{AI Voice-Calling Platform (CPaaS):} Built an end-to-end telebot system using \textbf{FastAPI + WebSockets}, \textbf{Whisper STT}, LLM-driven dialogue, and \textbf{TTS}; integrated \textbf{Twilio/Telnyx} for telephony, media streaming, barge-in handling, and live call controls.
-    \item \textbf{AWS Deployment:} Deployed GPU-backed services on \textbf{EC2}, added monitoring/logging, and optimized latency/concurrency for production-like traffic.
-    \item \textbf{Conversation Analytics:} Implemented conversation memory, slot-based onboarding flows, fallback/error handling, and post-call transcript analytics for reliable automated onboarding calls.
+    \item \textbf{AI Coding Agent:} Designed and built Magna Harness, a \textbf{model-agnostic AI agent} in \textbf{Python} (2-person team), covering the agent loop, \textbf{tool calling}, \textbf{MCP} client and server, \textbf{multi-agent orchestration} with subagents, memory and context engineering.
+    \item \textbf{Agent Evaluation:} Ran it on \textbf{Terminal-Bench 2.1} ourselves, with the same LLM and 87 tasks as Hugging Face's Harness Leaderboard: \textbf{75.9\%} of tasks solved, \#15 of 41 setups, at the \textbf{2nd-lowest cost} (\$0.0188 per task).
+    \item \textbf{Guardrails \& Security:} Built a \textbf{sandbox} with a network allowlist, kept API keys outside it, and added shell-command risk checks, four permission modes, \textbf{human-in-the-loop} approvals and an event log that lets a run be replayed for debugging (\textbf{observability}).
+    \item \textbf{Private Data Assistant (Client Pilot):} Scoped with a financial-services client and built alone: \textbf{text-to-SQL} on a local LLM, \textbf{24 MCP tools}, FastAPI, \textbf{PostgreSQL}, \textbf{RBAC}, audit logs. Runs on a synthetic replica that supports 21 of 23 real client requests.
+    \item \textbf{LLM Inference Optimization:} Tuned \textbf{speculative decoding} (MTP) and \textbf{KV-cache quantization} in \textbf{llama.cpp} for Gemma 4 E4B on a 4 GB GPU: decode speed 30.2 to 57.7 tokens/s (\textbf{1.91x}, n = 12) and context 8K to 40K tokens. Wrote the technical report.
+    \item \textbf{ERP Voice Agent:} Built the voice pipeline and most of the UI of a voice-to-voice \textbf{ERPNext} agent (team project). It finds ERP records by \textbf{tool calling}, speaks replies as they stream and shows data in tables.
+    \item \textbf{AI-Assisted Development:} Direct coding agents (\textbf{Claude Code}, Codex) that write most of the code. I own architecture, planning, reviewer subagents and the \textbf{CI/CD} gates (strict typing, architecture rules, automated tests).
+\end{itemize}
+\entry{AI Engineer Intern}{Jul 2025 -- Jul 2026}{HealthFirst Priority}{Remote}
+\begin{itemize}[leftmargin=*, nosep]
+    \item \textbf{Real-Time AI Voice Agent:} Phone agent that callers can interrupt (\textbf{FastAPI}, \textbf{WebSockets}, Twilio/Telnyx, Whisper \textbf{speech-to-text}).
+    \item \textbf{RAG \& Fine-Tuning:} Built \textbf{LangChain RAG} over company documents; \textbf{fine-tuned} 3B+ and smaller LLMs for SQL and finance.
+    \item \textbf{Cloud Infrastructure:} Deployed and monitored GPU services in production on \textbf{AWS} EC2 and DigitalOcean with PostgreSQL.
 \end{itemize}
 
-% ---------- PROJECTS (TAILORED FOR DATA ANALYST JD) ----------
+% ---------- PROJECTS ----------
 \section{Projects}
-
-% 1. SATYASWARA
-	extbf{SatyaSwara  – AI Voice Scam Detection (Fraud Analytics)} \hfill \textit{Python, FastAPI, PyTorch, Wav2Vec2, librosa}
+\href{https://github.com/ErDashrath/MindScribe}{\textbf{MindScribe}} \textbf{-- Private AI Companion (Open Source)} \hfill \textit{TypeScript, React, Tauri, WebLLM, llama.cpp}
 \begin{itemize}[leftmargin=*, nosep]
-    \item \textbf{Model Training:} Fine-tuned a \textbf{Wav2Vec2}-based model on a custom dataset of \textbf{Indian voice samples} to improve robustness across accents.
-    \item \textbf{Low-Latency Detection:} Served real-time predictions via FastAPI with \textbf{<200ms} response time using safe audio truncation and global model loading.
-    \item \textbf{Scoring \& Decisioning:} Added \textbf{dynamic confidence scoring} to support risk-aware decisions (flag / review / allow) for fraud-prevention workflows.
+    \item \textbf{Hybrid Search RAG:} Combined \textbf{BM25} with vector \textbf{embeddings} (Reciprocal Rank Fusion) and \textbf{reranking}, all on the device.
+    \item \textbf{LLM Evaluation:} Wrote Recall@k, MRR and nDCG@k evaluation scripts and a \textbf{CI} quality gate with a 0.02 regression limit.
 \end{itemize}
 \vspace{2pt}
 
-% 2. PRAGATIPATH
-	extbf{PragatiPath – Adaptive Learning Platform (Personalization)} \hfill \textit{Django, React, PostgreSQL, NumPy}
+\href{https://github.com/ErDashrath/PragatiPath}{\textbf{PragatiPath}} \textbf{-- Adaptive Exam-Prep Platform} \hfill \textit{Python, Django, LangGraph, React, TypeScript}
 \begin{itemize}[leftmargin=*, nosep]
-    \item \textbf{Behavioral Modeling:} Implemented \textbf{Bayesian Knowledge Tracing} to model learner mastery and personalize next-question difficulty from performance signals.
-    \item \textbf{Dashboards:} Built performance visualizations with \textbf{React + Recharts} to track progress, correctness trends, and learning curves.
+    \item \textbf{Learner Modeling:} Bayesian Knowledge Tracing updates each student's skill level after every answer and sets question difficulty.
+    \item \textbf{Full Stack:} Django \textbf{REST APIs}, server-timed exams and React reports; prototyped a 7-step \textbf{LangGraph} tutoring agent.
 \end{itemize}
 \vspace{2pt}
 
-% 3. ECHOLEARN
-	extbf{EchoLearn – Privacy-First Mental Health AI (Local Analytics)} \hfill \textit{React, TypeScript, WebLLM, WebGPU}
+\href{https://github.com/ErDashrath/EasyTent-Rentals}{\textbf{EasyTent Rentals}} \textbf{-- My Own Camping-Gear Rental Business} \hfill \textit{Next.js, React, TypeScript, Tailwind CSS}
 \begin{itemize}[leftmargin=*, nosep]
-    \item \textbf{Assessment Data:} Implemented a \textbf{DASS-21} clinical assessment flow and stored user progress locally with strong encryption (AES-GCM).
-    \item \textbf{Product Metrics Mindset:} Designed the app around measurable user flows (assessment completion, engagement, and progress signals) to support iteration.
+    \item \textbf{Business:} Started and ran it myself: \textbf{500+ enquiries} and \textbf{INR 30K+ revenue} with no ad spend.
+    \item \textbf{Booking Flow:} Booking form that prices multi-day rentals and sends orders to \textbf{WhatsApp}.
 \end{itemize}
 
-% ---------- CERTIFICATIONS ----------
-\section{Certifications}
+% ---------- CERTIFICATIONS & ACHIEVEMENTS ----------
+\section{Certifications \& Achievements}
 \begin{itemize}[leftmargin=*, nosep]
-    \item \textbf{Oracle:} Data Science Professional | AI Foundations Associate | Generative AI Professional
+    \item \textbf{Oracle:} Generative AI, AI Vector Search and Data Science Professional | AI Foundations Associate \ | \ \textbf{Microsoft:} Back-end Dev
+    \item \textbf{National Finalist (Top 200):} India AI Buildathon (10,000+ teams), Bharat Mandapam \ | \ \textbf{National Finalist (Top 5):} ThinkPlus 2025
+    \item \textbf{Winner -- Special Mention:} Operation Trinetra, Anna University (170+ teams) \ | \ \textbf{Finalist (Top 7):} Enigma, SIES (200+ teams)
+    \item \textbf{Extracurriculars:} NSS Volunteer (2023--2025), organizing social welfare drives.
 \end{itemize}
-
-% ---------- ACHIEVEMENTS ----------
-\section{Achievements}
-{\small
-\begin{itemize}[leftmargin=*, nosep]
-    \item \textbf{National Finalist:} India AI Buildathon (10,000+ teams) -- Showcased at Bharat Mandapam, New Delhi.
-    \item \textbf{National Finalist (Top 5):} ThinkPlus National Hackathon 2025 -- Team StrawHats.
-    \item \textbf{Special Mention:} Operation Trinetra Hackathon, Anna University (Top tier out of 170+ teams).
-    \item \textbf{Finalist (Top 7):} Enigma Hackathon, SIES College of Engineering (200+ teams).
-    \item \textbf{NSS Volunteer:} 2023--2025; organized social welfare drives.
-\end{itemize}
-}
 
 \end{document}
